@@ -9,7 +9,7 @@ export default function Home() {
       <Head>
         <title>Abhishek Challa - Software Developer</title>
       </Head>
-      <div className="flex flex-col h-full justify-center">
+      <div className="flex flex-col flex-1 justify-center">
         <div className="font-bold text-[42px] leading-12 -mt-20">
           <b>
             Hi! I am

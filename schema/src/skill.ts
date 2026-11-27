@@ -1,11 +1,11 @@
 import z from "zod/v4";
 
 export const SKILL_TYPE = {
-  dev_ops: "dev_ops",
-  db: "db",
   languages: "languages",
-  backend: "backend",
   frontend: "frontend",
+  backend: "backend",
+  db: "db",
+  dev_ops: "dev_ops",
 } as const;
 
 export const NOTION_SKILL_TYPE_TO_SKILL_TYPE = {

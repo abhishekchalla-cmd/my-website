@@ -62,4 +62,5 @@ const translate: (
       res.properties.Thumbnail.files[0],
     ),
     cover: resolveNotionDBPropMediaUrl(res.properties.Cover.files[0]),
+    order: res.properties.Order.number,
   });

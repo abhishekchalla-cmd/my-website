@@ -58,10 +58,12 @@ export const generateOrm: ORMGenerator = (
               ),
             ),
           )
-        : await orm[relationDBType].getById(
-            completeRelatedData[0].id,
-            relResOpts[finalSchemaRelationKey] as any,
-          );
+        : completeRelatedData.length > 0
+          ? await orm[relationDBType].getById(
+              completeRelatedData[0].id,
+              relResOpts[finalSchemaRelationKey] as any,
+            )
+          : undefined;
 
       // console.log("Materialised data");
 

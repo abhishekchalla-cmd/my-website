@@ -47,11 +47,9 @@ export const getStaticProps: GetStaticProps<OfferingsPageProps> = async () => {
       })),
   );
 
-  console.log(JSON.stringify(offerings, null, 2));
-
   return {
     props: { offerings },
-    revalidate: 600,
+    revalidate: false,
   };
 };
 

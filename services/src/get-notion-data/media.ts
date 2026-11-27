@@ -64,7 +64,9 @@ export const getMediaFromDBFileProperties = async () => {
               mfRes.files
                 .filter((f) => f.type === "file")
                 .map(async (f) => {
-                  const fileKey = getFileKeyFromSignedUrl(f.file.url);
+                  const fileKey = getFileKeyFromSignedUrl(
+                    decodeURIComponent(f.file.url),
+                  );
 
                   await moveRemoteFileToS3(f.file.url, {
                     Bucket: config.s3.bucketName,

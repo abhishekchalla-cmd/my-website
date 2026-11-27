@@ -105,6 +105,7 @@ export const finalSchemaVRawSchemaRelationsMapping: DBTypeVRawSchemaVFinalSchema
   project: {
     projectClients: "Project Client Relation",
     projectPeople: "Project People Relation",
+    projectDetailPage: "Project Detail Pages",
   },
   skill: {},
   testimony: {

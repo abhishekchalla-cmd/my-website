@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-// import * as projectConfig from "@abhishekchalla/config";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -7,6 +6,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   transpilePackages: ["@abhishekchalla/notion"],
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  output: "export",
 };
 
 export default nextConfig;

@@ -7,6 +7,7 @@ import {
   withDateDeepDeserializer,
   withDateDeepSerializer,
 } from "@abhishekchalla/frontend/utils/static-props-date-serializer";
+import { useMemo } from "react";
 
 type ProjectsListingPageProps = {
   projects: ProjectListItemProps["project"][];
@@ -16,11 +17,25 @@ const ProjectsListingPage = withDateDeepDeserializer(
   (props: Readonly<ProjectsListingPageProps>) => {
     const { projects } = props;
 
+    const sortedProjects = useMemo(
+      () =>
+        projects.toSorted(
+          (a, b) => (a.order || Infinity) - (b.order || Infinity),
+        ),
+      [],
+    );
+
     return (
       <BaseLayout title="My Portfolio">
-        {projects.map((project, index) => (
-          <ProjectListItem key={project.id} project={project} sNo={index + 1} />
-        ))}
+        <div className="flex flex-col gap-y-5 mt-8">
+          {sortedProjects.map((project, index) => (
+            <ProjectListItem
+              key={project.id}
+              project={project}
+              sNo={index + 1}
+            />
+          ))}
+        </div>
       </BaseLayout>
     );
   },

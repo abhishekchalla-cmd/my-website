@@ -63,6 +63,9 @@ export default function Navbar() {
             <Link style={{ color: "#fff" }} href={PAGE_PATHS.experience}>
               My Experience
             </Link>
+            <Link style={{ color: "#fff" }} href={PAGE_PATHS.testimonies}>
+              Testimonies
+            </Link>
           </div>
         </div>
       </div>

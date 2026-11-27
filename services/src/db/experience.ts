@@ -24,5 +24,5 @@ const translate = (res: z.infer<typeof NotionExperienceSchema>) =>
     startDate: getDateOrNil(
       res.properties["Start date"].date?.start || undefined,
     ),
-    endDate: getDateOrNil(res.properties["End Date"].date?.end || undefined),
+    endDate: getDateOrNil(res.properties["End Date"].date?.start || undefined),
   });

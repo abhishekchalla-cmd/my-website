@@ -92,6 +92,7 @@ export const ProjectSchema = {
     visibility: z.enum(Object.values(PROJECT_VISIBILITY)).optional().nullable(),
     thumbnailUrl: z.url().optional().nullable(),
     cover: z.url().optional().nullable(),
+    order: z.number().optional().nullable(),
   }),
   relations: {
     projectClients: {
@@ -101,6 +102,10 @@ export const ProjectSchema = {
     projectPeople: {
       dbType: DB_TYPES.projectPeopleRelation,
       isMulti: IS_MULTI.TRUE,
+    },
+    projectDetailPage: {
+      dbType: DB_TYPES.projectDetailPage,
+      isMulti: IS_MULTI.FALSE,
     },
   },
 };

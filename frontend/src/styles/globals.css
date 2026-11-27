@@ -53,11 +53,16 @@ h1 {
   color: var(--black);
 }
 
-h2 {
+h2,
+h3 {
   font-size: 23px;
   font-weight: bold;
   line-height: 2rem;
   color: var(--black);
+}
+
+h3 {
+  font-size: 18px;
 }
 
 li {
@@ -71,9 +76,13 @@ li {
 .link-container,
 .link-container:link,
 .link-container:visited {
-  color: var(---foreground);
-  text-decoration: none;
-  font-weight: inherit;
+  color: unset;
+  text-decoration: unset;
+  font-weight: unset;
+}
+
+.capsule {
+  @apply px-3 py-1 rounded-full text-sm font-bold text-white;
 }
 
 /*
@@ -92,4 +101,5 @@ Notion
 .notion-page {
   width: 100% !important;
   font-family: inherit !important;
+  padding: 0 !important;
 }

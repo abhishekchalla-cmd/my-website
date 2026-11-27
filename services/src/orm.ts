@@ -31,7 +31,7 @@ import {
   getOffering,
   getOfferings,
 } from "@abhishekchalla/services/db/offerings";
-import { DB_TYPES } from "@abhishekchalla/schema/db-types";
+import { DB_TYPES, DBTypes } from "@abhishekchalla/schema/db-types";
 import { getAllObjectRelations } from "@abhishekchalla/notion/index";
 import {
   finalBaseSchema,
@@ -43,6 +43,11 @@ import {
   getProjectDetailPage,
   getProjectDetailPages,
 } from "@abhishekchalla/services/db/project-detail-page";
+import {
+  Prettify,
+  RelationsResolverOpts,
+  Schema,
+} from "@abhishekchalla/orm/types";
 
 export const orm = generateOrm(
   DB_TYPES,
@@ -90,3 +95,29 @@ export const orm = generateOrm(
     return getAllObjectRelations(objectId, relationKeyId as string);
   },
 );
+
+export type ORMQueryByIdResponse<
+  BaseDBType extends keyof DBTypes,
+  RRO extends RelationsResolverOpts<
+    DBTypes,
+    BaseDBType,
+    typeof finalRelationsSchema
+  >,
+> = Prettify<
+  Schema<
+    DBTypes,
+    typeof finalBaseSchema,
+    typeof finalRelationsSchema,
+    BaseDBType,
+    RRO
+  >
+>;
+
+export type ORMQueryAllResponse<
+  BaseDBType extends keyof DBTypes,
+  RRO extends RelationsResolverOpts<
+    DBTypes,
+    BaseDBType,
+    typeof finalRelationsSchema
+  >,
+> = Prettify<ORMQueryByIdResponse<BaseDBType, RRO>[]>;

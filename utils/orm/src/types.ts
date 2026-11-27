@@ -50,15 +50,17 @@ export type Schema<
           RelResOpts[Relation]
         >
       >[]
-    : Prettify<
-        Schema<
-          DBTypes,
-          TvFBSMap,
-          TvFRSMap,
-          TvFRSMap[DBType][Relation]["dbType"],
-          RelResOpts[Relation]
-        >
-      >;
+    :
+        | Prettify<
+            Schema<
+              DBTypes,
+              TvFBSMap,
+              TvFRSMap,
+              TvFRSMap[DBType][Relation]["dbType"],
+              RelResOpts[Relation]
+            >
+          >
+        | undefined;
 };
 
 export type DBTypeVGetByIdFnMap<

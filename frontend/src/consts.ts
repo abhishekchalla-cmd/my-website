@@ -6,4 +6,5 @@ export const PAGE_PATHS = {
   skills: "/skills",
   experience: "/experience",
   contact: "/contact",
+  testimonies: "/testimonies",
 };

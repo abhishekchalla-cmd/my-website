@@ -11,7 +11,9 @@ export const resolveNotionDBPropMediaUrl = (
 
   if (mediaValue.type === "external") return mediaValue.external.url;
   else if (mediaValue.type === "file") {
-    const key = getFileKeyFromSignedUrl(mediaValue.file.url);
+    const key = getFileKeyFromSignedUrl(
+      decodeURIComponent(mediaValue.file.url),
+    );
     return (
       media as {
         dbFilePropertiesMedia: Record<string, string>;

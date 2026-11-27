@@ -13,7 +13,7 @@ export const NotionRichText: React.FC<NotionRichTextProps> = ({
   }
 
   return (
-    <>
+    <div className="notion-rich-text">
       {richText.map((block, index) => {
         // Fallback for non-text blocks (like mentions or equations)
         if (block.type !== "text" || !block.text) {
@@ -53,7 +53,11 @@ export const NotionRichText: React.FC<NotionRichTextProps> = ({
               href={text.link.url}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ textDecoration: "underline", color: "inherit" }}
+              style={{
+                textDecoration: "underline",
+                color: "inherit",
+                wordBreak: "break-word",
+              }}
             >
               {content}
             </a>
@@ -86,6 +90,6 @@ export const NotionRichText: React.FC<NotionRichTextProps> = ({
           </span>
         );
       })}
-    </>
+    </div>
   );
 };
