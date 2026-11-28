@@ -11,7 +11,7 @@ export default function Navbar() {
   return (
     <>
       <div
-        className="w-full flex justify-between sticky top-0 items-center px-4 pt-4 pb-16 mx-auto max-w-[1000px]"
+        className="w-full flex justify-between sticky top-0 items-center px-6 pt-4 pb-16 mx-auto max-w-[1000px]"
         style={{
           backgroundImage:
             "linear-gradient(to bottom, #ffffff, #ffffff, #ffffff, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0))",

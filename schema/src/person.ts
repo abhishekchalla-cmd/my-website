@@ -7,6 +7,7 @@ export const PersonSchema = {
     id: z.string(),
     name: z.string(),
     linkedinUrl: z.url().optional().nullable(),
+    pictureUrl: z.url().optional().nullable(),
   }),
   relations: {
     experience: { dbType: DB_TYPES.experience, isMulti: IS_MULTI.TRUE },

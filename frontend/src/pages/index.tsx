@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <BaseLayout>
+    <BaseLayout padBottom={false}>
       <Head>
         <title>Abhishek Challa - Software Developer</title>
       </Head>
@@ -35,6 +35,9 @@ export default function Home() {
           </li>
           <li className="mt-10">
             <Link href={PAGE_PATHS.experience}>My Experience</Link>
+          </li>
+          <li className="mt-10">
+            <Link href={PAGE_PATHS.testimonies}>Testimonies</Link>
           </li>
         </ul>
       </div>

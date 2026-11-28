@@ -1,6 +1,7 @@
 import { z } from "zod/v4";
 import { NotionPageBaseSchema } from "@abhishekchalla/notion/schema/page-base";
 import {
+  NotionFilesPropertySchema,
   NotionRelationPropertySchema,
   NotionTitlePropertySchema,
   NotionUrlPropertySchema,
@@ -13,5 +14,6 @@ export const NotionPersonSchema = NotionPageBaseSchema.extend({
     Experience: NotionRelationPropertySchema,
     "Project Client Relation": NotionRelationPropertySchema,
     Testimonies: NotionRelationPropertySchema,
+    Picture: NotionFilesPropertySchema,
   }),
 });

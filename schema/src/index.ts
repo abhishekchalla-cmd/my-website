@@ -126,6 +126,7 @@ export const mediaFields: {
   organisation: ["Thumbnail"],
   project: ["Thumbnail", "Cover"],
   projectDetailPage: ["Cover"],
+  person: ["Picture"],
 };
 
 export const mediaDBs: {

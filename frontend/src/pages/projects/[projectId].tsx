@@ -41,7 +41,9 @@ const ProjectDetailPage = withDateDeepDeserializer(
           />
           <div className="flex flex-col gap-y-2">
             <Link href={PAGE_PATHS.projects}>PROJECTS/</Link>
-            <h1>{project.name}</h1>
+            <span className="font-bold text-xl md:text-3xl">
+              {project.name}
+            </span>
             <span className="font-bold text-gray-400">
               {moment(project.startDate).format(
                 MOMENT_FORMATS.MONTH_SPELT__YEAR,

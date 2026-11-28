@@ -27,7 +27,7 @@ const ProjectsListingPage = withDateDeepDeserializer(
 
     return (
       <BaseLayout title="My Portfolio">
-        <div className="flex flex-col gap-y-5 mt-8">
+        <div className="flex flex-col gap-y-7 mt-8 -mx-6 md:mx-0">
           {sortedProjects.map((project, index) => (
             <ProjectListItem
               key={project.id}

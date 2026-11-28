@@ -3,6 +3,7 @@ import { NotionPersonSchema } from "@abhishekchalla/schema/notion/person";
 import { getAllDbRecords, getPageById } from "@abhishekchalla/notion";
 import { PersonSchema } from "@abhishekchalla/schema/person";
 import z from "zod/v4";
+import { resolveNotionDBPropMediaUrl } from "@abhishekchalla/services/utils/notion";
 
 export const getPeople: () => Promise<
   z.infer<typeof PersonSchema.base>[]
@@ -23,4 +24,5 @@ const translate: (
     id: res.id,
     name: res.properties.Name.title[0]?.text.content,
     linkedinUrl: res.properties["LinkedIn link"]?.url,
+    pictureUrl: resolveNotionDBPropMediaUrl(res.properties["Picture"].files[0]),
   });

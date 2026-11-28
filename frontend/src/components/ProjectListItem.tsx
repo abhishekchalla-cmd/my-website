@@ -21,7 +21,7 @@ export default function ProjectListItem(props: Readonly<ProjectListItemProps>) {
 
   return (
     <Link href={PAGE_PATHS.projects + "/" + id} className="link-container">
-      <div className="flex flex-col pl-7 py-3 border-l-6 border-blue-600">
+      <div className="flex flex-col pl-7 py-3 border-l-10 md:border-l-6 border-blue-600">
         <div className="flex items-center justify-start mb-6">
           <div>
             <Image
