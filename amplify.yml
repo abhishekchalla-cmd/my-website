@@ -8,6 +8,8 @@ applications:
             - curl -Ls --tlsv1.2 --proto "=https" --retry 3 https://cli.doppler.com/install.sh | sudo sh
         build:
           commands:
+            - pwd
+            - ls -al
             - cd services && yarn get-notion-data
             - cd frontend && yarn build
       artifacts:
