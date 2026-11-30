@@ -10,8 +10,8 @@ applications:
           commands:
             - pwd
             - ls -al
-            - cd services && yarn get-notion-data
-            - cd frontend && yarn build
+            - bash -c 'cd services && yarn get-notion-data'
+            - bash -c 'cd frontend && yarn build'
       artifacts:
         baseDirectory: frontend/out
         files:
