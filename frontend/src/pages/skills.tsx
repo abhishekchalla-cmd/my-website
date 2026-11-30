@@ -22,7 +22,7 @@ const SkillsPage = withDateDeepDeserializer((props: SkillsPageProps) => {
 
   return (
     <BaseLayout title="Skills">
-      <div className="flex flex-col gap-y-12 mt-8">
+      <div className="flex flex-col gap-y-12 mt-4">
         {Object.keys(SKILL_TYPE).map((st) => {
           const skillsSelection = skills.filter((s) => s.type === st);
 

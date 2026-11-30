@@ -2,7 +2,7 @@
   "name": "@abhishekchalla/notion",
   "version": "1.0.0",
   "scripts": {
-    "test": "dotenv -e ../../.env -- jest --watchman=false"
+    "test": "doppler run -- jest --watchman=false"
   },
   "dependencies": {
     "@notionhq/client": "^5.9.0",

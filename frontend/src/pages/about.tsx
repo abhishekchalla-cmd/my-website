@@ -6,7 +6,7 @@ import { CgChevronRight } from "react-icons/cg";
 export default function AboutPage() {
   return (
     <BaseLayout title="About Me">
-      <div className="flex flex-col gap-y-8 mt-8">
+      <div className="flex flex-col gap-y-8">
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad

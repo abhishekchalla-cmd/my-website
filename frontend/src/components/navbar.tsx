@@ -1,4 +1,4 @@
-import { PAGE_PATHS } from "@abhishekchalla/frontend/consts";
+import { MENU, PAGE_PATHS } from "@abhishekchalla/frontend/consts";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -26,14 +26,14 @@ export default function Navbar() {
       </div>
 
       <div
-        className="fixed top-0 w-screen h-screen z-10"
+        className="fixed top-0 w-screen h-dvh z-10"
         style={{
           transition: "0.35s",
           backgroundColor: "var(--primary)",
           left: isNavbarOpen ? "0" : "-100vw",
         }}
       >
-        <div className="h-screen flex justify-center items-center w-full mx-auto max-w-[1000px] relative">
+        <div className="h-dvh flex justify-center items-center w-full mx-auto max-w-250 relative">
           <button
             className="absolute top-3 left-2"
             onClick={() => setIsNavbarOpen(false)}
@@ -42,30 +42,14 @@ export default function Navbar() {
           </button>
 
           <div
-            className="flex flex-col gap-y-8 text-3xl"
+            className="flex flex-col gap-y-6 md:gap-y-8 text-2xl md:text-3xl -translate-x-4"
             onClick={() => setIsNavbarOpen(false)}
           >
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.home}>
-              Home
-            </Link>
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.about}>
-              About Me
-            </Link>
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.offerings}>
-              My Offerings
-            </Link>
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.projects}>
-              My Portfolio
-            </Link>
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.skills}>
-              My Skills
-            </Link>
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.experience}>
-              My Experience
-            </Link>
-            <Link style={{ color: "#fff" }} href={PAGE_PATHS.testimonies}>
-              Testimonies
-            </Link>
+            {MENU.map((item) => (
+              <Link style={{ color: "#fff" }} href={item.link} key={item.link}>
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

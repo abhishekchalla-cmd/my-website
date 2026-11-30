@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "runs": "dotenv -e ../.env -- tsx",
+    "runs": "doppler run -- tsx",
     "get-notion-data": "yarn runs ./src/get-notion-data",
-    "test": "dotenv -e ../.env -- jest --watchman=false"
+    "test": "doppler run -- jest --watchman=false"
   },
   "dependencies": {
     "@abhishekchalla/config": "*",

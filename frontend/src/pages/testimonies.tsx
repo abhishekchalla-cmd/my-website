@@ -17,7 +17,7 @@ const TestimoniesPage = withDateDeepDeserializer(
 
     return (
       <BaseLayout title="Testimonies">
-        <div className="grid md:grid-cols-2 gap-y-12 mt-4 md:mt-8">
+        <div className="grid md:grid-cols-2 gap-y-10 md:gap-y-12 mt-4 md:mt-8">
           {testimonies
             .toSorted((a, b) => (a.order || Infinity) - (b.order || Infinity))
             .map((t) => (
