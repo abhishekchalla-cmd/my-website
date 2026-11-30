@@ -5,7 +5,7 @@ applications:
         preBuild:
           commands:
             - cd ../ && yarn
-            - curl -Ls --tlsv1.2 --proto "=https" --retry 3 https://cli.doppler.com/install.sh | sh
+            - curl -Ls --tlsv1.2 --proto "=https" --retry 3 https://cli.doppler.com/install.sh | sudo sh
         build:
           commands:
             - cd ../services && yarn get-notion-data
