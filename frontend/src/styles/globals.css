@@ -69,8 +69,22 @@ li {
   @apply mt-0;
 }
 
+.btn-primary,
+.btn-secondary {
+  @apply px-4 py-1.5 font-bold flex items-center gap-x-2;
+}
+
 .btn-primary {
-  @apply bg-blue-600 text-white px-4 py-1.5 font-semibold;
+  @apply bg-blue-600 text-white;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-blue-600;
+}
+
+a:has(.btn-primary),
+a:has(.btn-secondary) {
+  text-decoration: none !important;
 }
 
 .link-container,

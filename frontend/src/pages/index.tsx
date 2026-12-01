@@ -2,6 +2,7 @@ import BaseLayout from "@abhishekchalla/frontend/components/layouts/base";
 import { MENU } from "@abhishekchalla/frontend/consts";
 import Head from "next/head";
 import Link from "next/link";
+import { FaDownload } from "react-icons/fa";
 
 export default function Home() {
   return (
@@ -20,13 +21,16 @@ export default function Home() {
           ...and I would love to help you out with your{" "}
           <b className="underline">Software Dev</b> needs!
         </p>
-        <ul className="mt-8 md:mt-16 text-2xl flex flex-col gap-y-3">
-          {MENU.map((item) => (
+        <ul className="mt-10 md:mt-16 text-xl flex flex-col gap-y-2">
+          {MENU.home.map((item) => (
             <li key={item.link} className="mt-10">
               <Link href={item.link}>{item.label}</Link>
             </li>
           ))}
         </ul>
+        <button className="mt-8 btn-secondary font-bold w-max">
+          DOWNLOAD CV <FaDownload size={20} />
+        </button>
       </div>
     </BaseLayout>
   );

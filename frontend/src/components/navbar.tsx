@@ -45,7 +45,7 @@ export default function Navbar() {
             className="flex flex-col gap-y-6 md:gap-y-8 text-2xl md:text-3xl -translate-x-4"
             onClick={() => setIsNavbarOpen(false)}
           >
-            {MENU.map((item) => (
+            {MENU.navbar.map((item) => (
               <Link style={{ color: "#fff" }} href={item.link} key={item.link}>
                 {item.label}
               </Link>

@@ -1,46 +1,34 @@
 import BaseLayout from "@abhishekchalla/frontend/components/layouts/base";
-import { PAGE_PATHS } from "@abhishekchalla/frontend/consts";
-import Link from "next/link";
-import { CgChevronRight } from "react-icons/cg";
+import {
+  getAllDbRecords,
+  getBlockRecordMap,
+} from "@abhishekchalla/notion/index";
+import { resolveNotionDBPageMediaUrl } from "@abhishekchalla/services/utils/notion";
+import { ExtendedRecordMap } from "notion-types";
+import { NotionRenderer } from "react-notion-x";
+import * as config from "@abhishekchalla/config";
+import { NotionBasicInfoSchema } from "@abhishekchalla/schema/notion/basic-info";
+import { GetStaticProps } from "next";
 
-export default function AboutPage() {
+type AboutPageProps = {
+  readonly content: ExtendedRecordMap;
+};
+
+export default function AboutPage(props: AboutPageProps) {
   return (
     <BaseLayout title="About Me">
-      <div className="flex flex-col gap-y-8">
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-
-        <Link href={PAGE_PATHS.offerings} className="text-xl flex items-center">
-          See What I Offer <CgChevronRight />
-        </Link>
-
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-        </p>
-      </div>
+      <NotionRenderer
+        recordMap={props.content}
+        mapImageUrl={resolveNotionDBPageMediaUrl}
+      />
     </BaseLayout>
   );
 }
+
+export const getStaticProps: GetStaticProps<AboutPageProps> = async () => {
+  const basicInfoRecord = await getAllDbRecords<typeof NotionBasicInfoSchema>(
+    config.notion.db.basicInfo,
+  ).then((res) => res[0]);
+
+  return { props: { content: await getBlockRecordMap(basicInfoRecord.id) } };
+};

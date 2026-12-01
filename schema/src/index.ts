@@ -132,6 +132,7 @@ export const mediaFields: {
 export const mediaDBs: {
   [DBType in keyof typeof DB_TYPES]?: boolean;
 } = {
+  basicInfo: true,
   offerings: true,
   projectDetailPage: true,
 };

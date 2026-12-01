@@ -7,6 +7,7 @@ import { PAGE_PATHS } from "@abhishekchalla/frontend/consts";
 import Image from "next/image";
 import { RoleCapsule } from "@abhishekchalla/frontend/components/RoleCapsule";
 import { MOMENT_FORMATS } from "@abhishekchalla/frontend/utils/date";
+import { BiChevronRight } from "react-icons/bi";
 
 export type ProjectListItemProps = {
   project: z.infer<typeof ProjectSchema.base>;
@@ -46,6 +47,9 @@ export default function ProjectListItem(props: Readonly<ProjectListItemProps>) {
           </div>
         </div>
         <NotionRichText value={description.rich_text} />
+        <button className="btn-secondary w-max mt-6">
+          KNOW MORE <BiChevronRight size={20} />
+        </button>
       </div>
     </Link>
   );
